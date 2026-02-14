@@ -1,0 +1,8 @@
+services:
+  app:
+    volumes:
+      - ./:/var/www/html
+      - app_vendor:/var/www/html/vendor
+
+volumes:
+  app_vendor:
