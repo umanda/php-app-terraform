@@ -26,3 +26,5 @@ Thumbs.db
 /terraform/*.tfstate
 /terraform/*.tfstate.*
 /terraform/app.tar.gz
+terraform/terraform.tfvars
+terraform/terraform-key.pem

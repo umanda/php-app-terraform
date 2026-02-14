@@ -75,6 +75,32 @@ Edit `terraform.tfvars` and set:
 - `private_key_path`
 - `allowed_ssh_cidr` (prefer your IP/CIDR instead of `0.0.0.0/0`)
 
+Create and verify an EC2 key pair (example: `us-west-1`):
+
+```bash
+aws ec2 describe-key-pairs --region us-west-1
+
+aws ec2 create-key-pair \
+  --region us-west-1 \
+  --key-name terraform-key \
+  --query 'KeyMaterial' \
+  --output text > terraform-key.pem
+
+aws ec2 describe-key-pairs \
+  --region us-west-1 \
+  --key-names terraform-key
+```
+
+Then set `terraform/terraform.tfvars`:
+
+```hcl
+aws_region       = "us-west-1"
+instance_type    = "t3.micro"
+key_name         = "terraform-key"
+private_key_path = "/absolute/path/to/terraform-key.pem"
+allowed_ssh_cidr = "0.0.0.0/0"
+```
+
 Initialize and deploy:
 
 ```bash
